@@ -1,0 +1,13 @@
+contract: MES
+start_date: '2024-03-04'
+end_date: '2024-03-11'
+setup: fvg
+min_gap_points: 2.0
+signal_life_minutes: 20
+window_start: 09:30
+window_end: '11:00'
+stop_buffer_ticks: 2
+target_r: 1.5
+risk_dollars: 200.0
+max_trades_per_day: 3
+commission_per_side: 0.62

@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "edge-stats"
+version = "0.1.0.dev0"
+description = "Measures whether a backtested strategy has an edge, and how sure we can be"
+requires-python = ">=3.11"
+dependencies = [
+    # Brings backtest-engine-cpp and futures-data-store, each pinned to a tag.
+    "fvg-signal-lab @ git+https://github.com/ruhanpandit/fvg-signal-lab.git@v0.1.0",
+    "numpy>=1.26",
+    "pandas>=2.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
+
+# Hatchling rejects git+https dependencies unless this is on.
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/edge_stats"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 99
