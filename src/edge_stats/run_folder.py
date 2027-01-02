@@ -11,6 +11,7 @@ from fvg_signal_lab.config import CONTRACTS, StrategyConfig, load_config
 class RunFolder:
     config: StrategyConfig
     trades: pd.DataFrame  # trades.csv plus signal_close, indexed by setup
+    setups: pd.DataFrame  # every setup, traded or not
 
     @property
     def dollars_per_point(self) -> float:
@@ -25,4 +26,4 @@ def load_run(folder: str | Path) -> RunFolder:
     trades = trades.join(setups["signal_close"], validate="one_to_one")
     if trades["signal_close"].isna().any():
         raise ValueError(f"{folder}: trades.csv has a setup that is not in setups.csv")
-    return RunFolder(load_config(folder / "config.yaml"), trades)
+    return RunFolder(load_config(folder / "config.yaml"), trades, setups)
